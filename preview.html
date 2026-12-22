@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Device preview</title>
+<style>
+  :root { --bg: #111113; --bar: #1c1c1e; --fg: #f4f4f5; --muted: #a1a1aa; --field: #2a2a2d; --accent: #f4f4f5; --accent-fg: #18181b; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 13px/1.4 -apple-system, system-ui, sans-serif; }
+  .bar { position: fixed; inset: 0 0 auto 0; height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 14px; background: var(--bar); z-index: 1; }
+  select { border: 0; border-radius: 6px; background: var(--field); color: var(--fg); padding: 6px 8px; font: 600 13px system-ui; max-width: 230px; }
+  .size { font: 13px ui-monospace, Menlo, monospace; color: var(--muted); }
+  .url { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+  button, label.tog { border: 0; border-radius: 6px; background: var(--field); color: var(--fg); padding: 6px 10px; font: 13px system-ui; cursor: pointer; white-space: nowrap; }
+  button.primary { background: var(--accent); color: var(--accent-fg); font-weight: 600; }
+  label.tog input { -webkit-appearance: none; appearance: none; width: 14px; height: 14px; border-radius: 4px; background: #3f3f46; cursor: pointer; }
+  label.tog input:checked { background: #111113 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.3l2.3 2.3 4.7-5' fill='none' stroke='%23f29f05' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat; }
+  label.tog input { margin: 0 6px 0 0; vertical-align: -1px; }
+  .stage { padding: 60px 16px 16px; display: flex; justify-content: center; }
+  .frame { position: relative; flex: none; overflow: hidden; background: #fff; box-shadow: 0 10px 40px rgba(0,0,0,.5); border-radius: 2px; }
+  iframe { border: 0; display: block; transform-origin: 0 0; background: #fff; }
+  .note { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); background: var(--bar); padding: 8px 14px; border-radius: 8px; display: none; }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <select id="device"></select>
+    <span class="size" id="size"></span>
+    <span class="url" id="url"></span>
+    <label class="tog"><input type="checkbox" id="fit">Fit to window</label>
+    <button id="rotate" title="Rotate">⟲ Rotate</button>
+    <button id="reload">Reload</button>
+    <button class="primary" id="shot">Screenshot ⌥⇧S</button>
+  </div>
+  <div class="stage"><div class="frame" id="frame"><iframe id="ifr"></iframe></div></div>
+  <div class="note" id="note"></div>
+  <script src="config.js"></script>
+  <script src="devices.js"></script>
+  <script src="save.js"></script>
+  <script src="preview.js"></script>
+</body>
+</html>

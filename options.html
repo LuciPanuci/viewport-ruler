@@ -1,0 +1,81 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viewport Ruler · Settings</title>
+<link rel="icon" href="icons/32.png">
+<style id="brand"></style>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--field); color: var(--fg); font: 14px/1.5 -apple-system, system-ui, sans-serif; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 32px 16px 48px; }
+  header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+  header img { width: 36px; height: 36px; }
+  .app { font-size: 22px; font-weight: 700; }
+  .card { background: var(--bg); border-radius: 12px; padding: 20px; margin-bottom: 14px; }
+  h2 { margin: 0 0 4px; font-size: 16px; }
+  p { margin: 0 0 12px; color: var(--muted); }
+  .where { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--field); border-radius: 8px; font-weight: 600; margin-bottom: 12px; word-break: break-all; }
+  .where svg { flex: none; color: var(--muted); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  button, .btn { border: 0; border-radius: 8px; padding: 9px 16px; font: 600 14px system-ui; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+  .primary { background: var(--accent); color: var(--accent-fg); }
+  .ghost { background: var(--field); color: var(--fg); }
+  .donate { background: var(--orange); color: #18181b; }
+  button:hover, .btn:hover { filter: brightness(1.06); }
+  .warn { color: var(--err); font-weight: 600; margin: 0 0 12px; display: none; }
+  pre { margin: 0; padding: 12px 14px; background: var(--field); border-radius: 8px; font: 12.5px/1.6 ui-monospace, Menlo, monospace; color: var(--muted); overflow-x: auto; }
+  pre b { color: var(--fg); font-weight: 600; }
+  .keys { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; }
+  kbd { font: 600 12.5px ui-monospace, Menlo, monospace; background: var(--field); padding: 2px 8px; border-radius: 5px; }
+  footer { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 24px; }
+  footer a.made { display: flex; align-items: center; gap: 5px; color: var(--muted); text-decoration: none; font-size: 12px; }
+  footer a.made img { width: 14px; height: 14px; }
+  footer a.made span { font: 700 12.5px ui-monospace, Menlo, monospace; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="icons/128.png" alt="">
+    <span class="app">Viewport Ruler</span>
+  </header>
+
+  <section class="card">
+    <h2>Save location</h2>
+    <p>Screenshots are filed by site and page, with Raw and Web versions side by side.</p>
+    <div class="where"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span id="where">…</span></div>
+    <p class="warn" id="warn">The browser needs you to confirm access to this folder again. Until then, files go to Downloads.</p>
+    <div class="row">
+      <button class="primary" id="allow" style="display:none">Allow access</button>
+      <button class="primary" id="pick">Choose folder…</button>
+      <button class="ghost" id="reset">Use Downloads</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>How files are organised</h2>
+    <pre id="tree"></pre>
+  </section>
+
+  <section class="card">
+    <h2>Shortcuts</h2>
+    <div class="keys">
+      <kbd>⌥⇧R</kbd><span>Show / hide the size panel</span>
+      <kbd>⌥⇧S</kbd><span>Screenshot the page area</span>
+    </div>
+    <p style="margin:12px 0 0">Change them at <b>opera://extensions/shortcuts</b> (or chrome://extensions/shortcuts).</p>
+  </section>
+
+  <footer>
+    <a class="btn donate" id="donate" target="_blank" rel="noopener">♥ Support on Ko-fi</a>
+    <a class="made" id="made" target="_blank" rel="noopener">Created by <img src="logo.svg" alt=""><span id="wm2"></span></a>
+  </footer>
+</div>
+<script src="config.js"></script>
+<script src="devices.js"></script>
+<script src="save.js"></script>
+<script src="options.js"></script>
+</body>
+</html>
